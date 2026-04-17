@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-canvas: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #EEF1F5;
+  
+  --color-text-main: #121826;
+  --color-text-bold: #2C3444;
+  --color-text-meta: #5B6578;
+  --color-text-light: #8B93A3;
+  
+  --color-accent: #4F46E5;
+  --color-accent-hover: #6D5EF8;
+  --color-accent-light: #DCE4FF;
+  --color-accent-badge: #EEF2FF;
+
+  /* New vibrant accents */
+  --color-cyan-vibrant: #06B6D4;
+  --color-violet-vibrant: #8B5CF6;
+  --color-emerald-vibrant: #10B981;
+  --color-rose-vibrant: #F43F5E;
+  
+  --color-success: #0F9F6E;
+  --color-warning: #D97706;
+  --color-error: #DC2626;
+  
+  --color-border-light: rgba(18, 24, 38, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-canvas text-text-main font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold text-text-main tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .section-padding {
+    @apply py-32 px-6 md:px-12 lg:px-24 xl:px-32;
+  }
+  
+  .card-minimal {
+    @apply bg-surface border border-border-light rounded-3xl shadow-sm transition-all duration-500;
+  }
+
+  .reveal-mask {
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 40px -10px var(--color-accent);
+  }
+}
